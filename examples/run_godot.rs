@@ -1,5 +1,6 @@
 #[cfg(not(feature = "itest"))]
 fn main() {
+    build_lib();
     let runner = cargo_godot_lib::GodotRunner::create(
         env!("CARGO_PKG_NAME"),
         &std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../godot"),
@@ -12,6 +13,7 @@ fn main() {
 
 #[cfg(feature = "itest")]
 fn main() {
+    build_lib();
     let runner = cargo_godot_lib::GodotRunner::create(
         env!("CARGO_PKG_NAME"),
         &std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../godot"),
@@ -33,4 +35,21 @@ fn main() {
     }
 
     std::process::exit(godot_bevy_test::exit_code::read_and_cleanup_exit_code().unwrap_or(1));
+}
+
+fn build_lib() {
+    let manifest_path = format!("{}/Cargo.toml", env!("CARGO_MANIFEST_DIR"));
+    let mut args = vec!["build", "--manifest-path", &manifest_path, "--lib"];
+    
+    #[cfg(not(debug_assertions))]
+    args.push("--release");
+    
+    let status = std::process::Command::new("cargo")
+        .args(&args)
+        .status()
+        .expect("failed to invoke cargo build --lib");
+    if !status.success() {
+        eprintln!("cargo build --lib failed");
+        std::process::exit(1);
+    }
 }
