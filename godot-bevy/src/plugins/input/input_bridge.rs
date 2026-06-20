@@ -12,6 +12,7 @@ use bevy_input::{
         MouseButton as BevyMouseButton, MouseButtonInput as BevyMouseButtonInput,
         MouseMotion as BevyMouseMotion, MouseScrollUnit, MouseWheel as BevyMouseWheel,
     },
+    touch::TouchPhase,
 };
 
 use crate::plugins::input::events::{
@@ -114,6 +115,7 @@ fn bridge_mouse_scroll(
                     x: 0.0,
                     y: message.factor,
                     unit: MouseScrollUnit::Line,
+                    phase: TouchPhase::Moved,
                     window: Entity::PLACEHOLDER,
                 });
             }
@@ -122,6 +124,7 @@ fn bridge_mouse_scroll(
                     x: 0.0,
                     y: -message.factor,
                     unit: MouseScrollUnit::Line,
+                    phase: TouchPhase::Moved,
                     window: Entity::PLACEHOLDER,
                 });
             }
@@ -130,6 +133,7 @@ fn bridge_mouse_scroll(
                     x: -message.factor,
                     y: 0.0,
                     unit: MouseScrollUnit::Line,
+                    phase: TouchPhase::Moved,
                     window: Entity::PLACEHOLDER,
                 });
             }
@@ -138,6 +142,7 @@ fn bridge_mouse_scroll(
                     x: message.factor,
                     y: 0.0,
                     unit: MouseScrollUnit::Line,
+                    phase: TouchPhase::Moved,
                     window: Entity::PLACEHOLDER,
                 });
             }

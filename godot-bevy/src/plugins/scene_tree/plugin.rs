@@ -161,7 +161,7 @@ impl Plugin for GodotSceneTreePlugin {
         // Auto-register all discovered AutoSyncBundle plugins
         super::autosync::register_all_autosync_bundles(app);
 
-        app.init_non_send_resource::<SceneTreeRefImpl>()
+        app.init_non_send::<SceneTreeRefImpl>()
             .init_resource::<NodeEntityIndex>()
             .insert_resource(SceneTreeConfig {
                 auto_despawn_children: self.auto_despawn_children,
